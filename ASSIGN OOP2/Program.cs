@@ -37,6 +37,46 @@ c) Why exposing fields directly is bad practice
 It violates Encapsulation by hiding data controls Outside code can set invalid states break internal logic and prevent adding validation later without breaking external dependencies
              */
             #endregion
+            #region Q2
+            /*
+             
+             Field vs Property
+
+Difference:
+
+A Field is a variable stored directly in memory 
+
+A Property provides a flexible mechanism to read, write, or compute the value of a private field using get and set accessors
+
+
+
+
+
+Can a property contain logic?
+
+
+Yes, properties can contain custom logic in their get and set blocks
+
+
+
+
+
+Read-only  example
+
+            public class Rectangle
+{
+    public double Width { get; set; }
+    public double Height { get; set; }
+
+    // Read-only calculated property
+    public double Area
+    {
+        get { return Width * Height;}
+    }
+}
+             
+             */
+            #endregion
         }
     }
 }

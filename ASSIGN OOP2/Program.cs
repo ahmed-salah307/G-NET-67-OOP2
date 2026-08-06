@@ -1,4 +1,6 @@
-﻿namespace ASSIGN_OOP2
+﻿using MovieTicketBooking;
+
+namespace ASSIGN_OOP2
 {
     internal class Program
     {
@@ -116,6 +118,72 @@ b) Can a static method access Item directly?
 No, A static method belongs to the class level and runs without an instance, while Item is an instance field that requires a specific object context to exist.
              
              */
+            #endregion
+            #region PROJECT 2
+            Cinema cinema = new Cinema();
+
+            Console.WriteLine("========== Ticket Booking ==========");
+
+            // 5a. Input data for 3 tickets
+            for (int i = 1; i <= 3; i++)
+            {
+                Console.WriteLine($"\nEnter data for Ticket {i}:");
+                Console.Write("Movie Name: ");
+                string movieName = Console.ReadLine();
+
+                Console.Write("Ticket Type (0=Standard, 1=VIP, 2=IMAX): ");
+                TicketType type = (TicketType)int.Parse(Console.ReadLine());
+
+                Console.Write("Seat Row (A-Z): ");
+                char row = char.Parse(Console.ReadLine());
+
+                Console.Write("Seat Number: ");
+                int seatNum = int.Parse(Console.ReadLine());
+
+                Console.Write("Price: ");
+                double price = double.Parse(Console.ReadLine());
+
+                Ticket t = new Ticket(movieName, type, new SeatLocation(row, seatNum), price);
+                cinema.AddTicket(t);
+            }
+
+            // 5b. Print all 3 tickets using indexer
+            Console.WriteLine("\n========== All Tickets ==========");
+            for (int i = 0; i < 3; i++)
+            {
+                Ticket t = cinema[i];
+                if (t != null)
+                {
+                    Console.WriteLine($"Ticket #{t.TicketId} | {t.MovieName} | {t.Type} | Seat: {t.Seat} | Price: {t.Price} EGP | After Tax: {t.PriceAfterTax} EGP");
+                }
+            }
+
+            // 5c. Search by movie name
+            Console.WriteLine("\n========== Search by Movie ==========");
+            Console.Write("Enter movie name to search: ");
+            string searchName = Console.ReadLine();
+            Ticket foundTicket = cinema[searchName];
+
+            if (foundTicket != null)
+            {
+                Console.WriteLine($"Found: Ticket #{foundTicket.TicketId} | {foundTicket.MovieName} | {foundTicket.Type} | Seat: {foundTicket.Seat} | Price: {foundTicket.Price} EGP");
+            }
+            else
+            {
+                Console.WriteLine("Movie not found!");
+            }
+
+            // 5d. Statistics (Total tickets sold)
+            Console.WriteLine("\n========== Statistics ==========");
+            Console.WriteLine($"Total Tickets Sold: {Ticket.GetTotalTicketsSold()}");
+
+            // 5e. Generate booking references
+            Console.WriteLine($"Booking Reference 1: {BookingHelper.GenerateBookingReference()}");
+            Console.WriteLine($"Booking Reference 2: {BookingHelper.GenerateBookingReference()}");
+
+            // 5f. Calculate group discount directly using Static Class
+            double groupTotal = BookingHelper.CalcGroupDiscount(5, 80);
+            Console.WriteLine($"\nGroup Discount (5 tickets x 80 EGP): {groupTotal} EGP (10% off applied)");
             #endregion
         }
     }

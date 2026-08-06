@@ -77,6 +77,32 @@ Read-only  example
              
              */
             #endregion
+            #region Q3
+            /*
+             
+             a) What is this[int index] and its purpose
+
+
+
+
+It is called an Indexer. It allows instances of a class to be indexed like an array 
+
+
+b) What happens with register[10] = "Ali" & how to make it safer
+
+
+
+It will throw an IndexOutOfRangeException because the array length is 5
+To make it safer, add validation inside the get and set blocks
+
+
+           C ) Can a class have more than one indexer?
+
+
+Yes, by overloading the indexer with different parameter types 
+             */
+
+            #endregion
         }
     }
 }

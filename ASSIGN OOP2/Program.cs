@@ -103,6 +103,20 @@ Yes, by overloading the indexer with different parameter types
              */
 
             #endregion
+            #region Q4
+            /*
+            A) What does static mean on TotalOrders?
+
+
+The static keyword means TotalOrders belongs to the Class itself, shared across all instances, whereas Item belongs to a specific object instance
+
+b) Can a static method access Item directly?
+
+
+No, A static method belongs to the class level and runs without an instance, while Item is an instance field that requires a specific object context to exist.
+             
+             */
+            #endregion
         }
     }
 }
